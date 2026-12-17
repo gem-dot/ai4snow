@@ -4,7 +4,7 @@
 
 **教练说“这里慢了”，能不能点回那一帧？** 这个独立演示把一句观察拆成两个可定位的峰值、一个时间差和一条可验证的下一趟练习。换成遮挡片段，同一套逻辑会拒绝判断。
 
-[打开回放入口](dist/index.html) · [分析逻辑](dist/analysis.js) · [验证用例](test/replay.test.js)
+**[在线体验（私有）](https://ai4snow-turn-lab.gemdot.chatgpt.site)** · [离线页面入口](dist/index.html) · [分析逻辑](dist/analysis.js) · [验证用例](test/replay.test.js)
 
 > 该仓库是独立的合成数据演示，不是 AI4Snow 的完整应用或实测性能报告。它演示结构化轨迹下游的证据定位与规则问答。没有真实训练视频、模型权重、原始项目历史或在线服务。
 
