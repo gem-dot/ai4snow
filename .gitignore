@@ -1,0 +1,20 @@
+# This repository holds a self-contained teaching demo only.
+.DS_Store
+.env*
+*.key
+*.pem
+*.db*
+*.sqlite*
+*.mov
+*.mp4
+*.pt
+*.onnx
+*.safetensors
+node_modules/
+.venv/
+uploads/
+runs/
+__pycache__/
+*.log
+*.zip
+
