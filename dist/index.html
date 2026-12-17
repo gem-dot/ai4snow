@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fbfd">
+<meta name="description" content="AI4Snow 单板滑雪交互回放。拖动示意画面，逐帧核对板心和髋部的运动时序，看看哪些建议有依据。">
+<title>AI4Snow · 单板逐弯回放</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="analysis.js"></script><script defer src="visual.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7.6 5V19M16.4 5V19" stroke-width="4.5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5V19M19 5L10 12 19 19Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5V19M5 5L14 12 5 19Z"/></symbol>
+<symbol id="body" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.4"/><path d="M3.5 8L12 10 20.5 8M12 10V14M7 22L12 14 17 22"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 6L1 12 7 18M17 6L23 12 17 18M14 3L10 21"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M4 15V21H20V15M12 2V15M7 10L12 15 17 10"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 3H20A2 2 0 0 1 22 5V16A2 2 0 0 1 20 18H11L5 22V18H4A2 2 0 0 1 2 16V5A2 2 0 0 1 4 3ZM7 9H17M7 13H13"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M3 4L21 12 3 20 6 12ZM6 12H20"/></symbol>
+</svg>
+<header><div class="wrap head">
+<a class="logo" href="#top"><img src="icon.svg" alt="" width="42" height="42">AI4Snow</a>
+<nav aria-label="主导航"><a class="selected" href="#replay">逐弯回放</a><a href="#evidence">动作证据</a><a href="#method">工作原理</a></nav>
+<a class="source" href="https://github.com/gem-dot/ai4snow" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#code"/></svg> GitHub</a>
+</div></header>
+<main id="top">
+<section class="wrap" id="replay" aria-label="交互式单板滑雪回放">
+<div class="scene">
+<svg id="sceneSvg" viewBox="0 0 1440 600" role="img" aria-label="原创单板滑雪合成动作示意" xmlns="http://www.w3.org/2000/svg"><g id="landscape"></g><g id="rider"></g></svg>
+<div class="hero-copy">
+<span class="overline"><span class="lozenge">单板滑雪</span>合成数据演示</span>
+<h1>第 <span id="number">2</span> 弯</h1>
+<p id="lead">髋部偏移峰比板心横移峰晚 0.32 秒</p>
+<div class="scene-actions">
+<button id="replayTurn" class="mainbtn"><svg class="ic"><use href="#play"/></svg><span>回放这一弯</span></button>
+<button id="skeleton" aria-pressed="false" class="glass"><svg class="ic"><use href="#body"/></svg>骨架</button>
+</div>
+</div>
+<div id="stamp"><span id="currentFrame">F 158</span> <span>25 FPS</span></div>
+</div>
+<div class="bar">
+<div class="transport">
+<button id="prevFrame" class="iconbtn" aria-label="前一帧" title="前一帧"><svg class="ic"><use href="#prev"/></svg></button>
+<button id="playAll" class="round" aria-label="从当前帧播放" title="播放或暂停"><svg class="ic"><use href="#play"/></svg></button>
+<button id="nextFrame" class="iconbtn" aria-label="后一帧" title="后一帧"><svg class="ic"><use href="#next"/></svg></button>
+</div>
+<output id="clock" for="scrub">06.32 <span>/ 16.00 s</span></output>
+<div class="slider"><input type="range" min="0" max="399" id="scrub" step="1" value="158" aria-label="画面帧号"><i></i><i></i><i></i></div>
+<button id="speed" class="speed" aria-label="切换播放速度，当前 1 倍速">1×</button>
+</div>
+<div class="turns" role="group" aria-label="选择示例转弯"></div>
+</section>
+<section class="wrap evidence" id="evidence">
+<div class="left"><div class="row"><h2>动作证据</h2><button id="export" class="txtbtn"><svg class="ic"><use href="#download"/></svg>本弯数据</button></div>
+<div class="legend"><span class="signal blue">板心横移</span><span class="signal red">髋部偏移</span><span class="unit">归一化幅度</span></div>
+<div id="chart"><svg id="graph" viewBox="0 0 620 192" preserveAspectRatio="none" aria-hidden="true"></svg>
+<input type="range" id="plotSeek" min="0" max="99" value="58" step="1" aria-label="本弯逐帧定位"></div>
+<div class="ticks"></div>
+<div class="peaklinks" id="peaklinks"></div><p id="chartHint" class="meta">点峰值标签定位画面，或拖动曲线逐帧核对。</p>
+</div>
+<div class="coach">
+<div class="row"><div class="coachmark"><svg class="ic"><use href="#chat"/></svg> 回放教练</div><span class="meta">本地规则问答</span></div>
+<div aria-live="polite"><h2 id="result"></h2><p id="answer"></p></div>
+<div class="suggest" role="group" aria-label="追问这个弯">
+<button data-kind="why" aria-pressed="true">为什么这么说？</button><button data-kind="next" aria-pressed="false">下一趟练什么？</button><button data-kind="limit" aria-pressed="false">能看出受力吗？</button>
+</div>
+<form id="form"><label for="question" class="sr">追问当前弯</label><input id="question" type="text" placeholder="追问这一弯，例如：和第 1 弯比呢？" maxlength="100" autocomplete="off"><button class="iconbtn" aria-label="提交追问"><svg class="ic"><use href="#send"/></svg></button></form>
+</div>
+</section>
+<section id="method" class="wrap">
+<div class="section-head"><h2>工作原理</h2><span class="meta">AI4Snow · Turn Lab</span></div>
+<p class="intro">这是一段可复现的动作示意。每一帧的画面和两条曲线都从同一组坐标绘制，不使用真实雪友的视频，也不调用云端模型。</p>
+<div class="method-grid">
+<div><h3>从轨迹找出时刻</h3><p>这里预设了四个弯，每个弯 100 帧。蓝线是板心偏离画面参考线的距离，橙线是髋部相对板心的水平距离。两条曲线分别除以 108 和 54 个绘图单位，只比较峰值时间，不比较高度。</p></div>
+<div><h3>从时刻生成建议</h3><p>髋部峰值时间减去板心峰值时间，正值为晚，负值为早。每帧相隔 40 毫秒。哪怕两个峰值重合，也不代表动作完美。这不是对滑行水平的打分。</p></div>
+<div><h3>让缺失保持缺失</h3><p>第 4 弯模拟了遮挡。置信度低于 0.8、关键坐标缺失或峰值不唯一时，演示会拒绝给出时差。切回第 2 弯，试着追问它和第 1 弯有什么不同。</p></div>
+</div>
+<details><summary>演示和完整的 AI4Snow 有什么区别？</summary><div class="detail">
+<p>本页只演示从结构化轨迹到逐弯回放、证据核验和追问的过程。所有坐标由函数生成，回放用矢量图绘制，答复按本地规则选择。没有视频识别、真实测力或在线大模型推理。</p>
+<p>原项目的设计中，通用教学无需启动视觉任务；需要视频分析时，先识别用户意图，再调用检测、跟踪和姿态分析。专业分析模块整理结构化证据，教练据此回答，校验模块核对证据。这里的两条教学曲线不复现原系统的压力代理公式。</p></div></details>
+</section>
+</main>
+<footer class="wrap"><b>AI4Snow</b><span>合成轨迹 · 离线回放</span><a href="#top">返回回放</a></footer>
+<noscript>此离线演示需要启用 JavaScript。</noscript>
+</body></html>
