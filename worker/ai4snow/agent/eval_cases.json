@@ -1,0 +1,9 @@
+[
+  {"id":"normal_metrics","kind":"mock","query":"分析这个任务的转弯节奏","expected":"metrics_tool_and_validated_answer"},
+  {"id":"missing_metrics","kind":"mock","query":"给我动作评分","expected":"evidence_insufficient"},
+  {"id":"path_traversal","kind":"security","video_path":"../outside.mp4","expected":"rejected"},
+  {"id":"unauthorized_tool","kind":"security","tool":"get_pressure_metrics","role":"coach","expected":"rejected"},
+  {"id":"bad_tool_arguments","kind":"mock","tool":"get_analysis_status","arguments":"not-json","expected":"validation_error"},
+  {"id":"cv_failure","kind":"integration","expected":"failed_task_state"},
+  {"id":"api_timeout","kind":"integration","expected":"classified_model_error"}
+]

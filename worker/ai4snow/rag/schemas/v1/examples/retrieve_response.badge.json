@@ -1,0 +1,20 @@
+{
+  "hits": [
+    {
+      "id": "jsba-badge-2-0",
+      "system": "JSBA",
+      "lang": "ja",
+      "edition": "Badge Test",
+      "source": "https://www.jsba.or.jp/education/badgetest/",
+      "section": "2級",
+      "title": "カービングターンショート",
+      "text": "示例占位文本，实际检索返回该级别的考核要求。",
+      "pdf_page": null,
+      "printed": null,
+      "grade": 2,
+      "kind": "badge"
+    }
+  ],
+  "mode": "badge",
+  "missing": []
+}

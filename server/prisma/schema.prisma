@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  phone     String?  @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  status    UserStatus @default(ACTIVE)
+  credits   Int      @default(0)
+
+  // VIP 订阅：会员到期时间、当月额度刷新时间、当月剩余专属额度
+  vipExpireAt  DateTime?
+  vipRefreshAt DateTime?
+  vipCredits   Int       @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tasks    Task[]
+  payments Payment[]
+}
+
+model Task {
+  id            String     @id @default(uuid())
+  userId        String
+  user          User       @relation(fields: [userId], references: [id])
+  status        TaskStatus @default(PENDING)
+  inputFileKey  String
+  resultFileKey  String?
+  resultFileKey2 String?
+  resultJson     String?
+  errorMsg      String?
+  createdAt     DateTime   @default(now())
+  startedAt     DateTime?
+  completedAt   DateTime?
+}
+
+model Payment {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  amount       Int           @default(0)
+  creditsAdded Int
+  method       PaymentMethod
+  tradeNo      String?
+  status       PaymentStatus @default(PENDING)
+  remark       String?
+  createdAt    DateTime      @default(now())
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BANNED
+  CANCELLED
+}
+
+enum TaskStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum PaymentMethod {
+  WECHAT
+  ALIPAY
+  MANUAL
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  REFUNDED
+}

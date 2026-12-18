@@ -1,0 +1,29 @@
+# AI4Snow 滑雪视频分析引擎 - 依赖包
+
+# AI 和计算
+torch>=2.0.0
+torchvision>=0.15.0
+# Detector, tracking and pose backend used by video_keypoint_tracker.py
+ultralytics>=8.4,<9
+rtmlib>=0.0.15,<0.1
+onnxruntime>=1.24,<2
+opencv-python>=4.8.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# 图像处理
+Pillow>=10.0.0
+matplotlib>=3.7.0
+
+# 网络请求 (Worker 与 Server 通信)
+requests>=2.31.0
+
+# 视频转码 (H.264 浏览器兼容)
+imageio-ffmpeg>=0.4.9
+
+# 工具
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# 环境变量管理 (可选，支持 .env 文件)
+python-dotenv>=1.0.0

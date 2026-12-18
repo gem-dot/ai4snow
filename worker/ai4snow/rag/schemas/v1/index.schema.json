@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/index.schema.json",
+  "title": "本地 JSON 索引 V1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "zh",
+          "en",
+          "ja"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "collections": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "CASI_manual",
+          "JSBA_manual",
+          "JSBA_badge"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "dense": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "encoder": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "const": null
+        }
+      ]
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "$ref": "chunk.schema.json"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "sources",
+    "counts",
+    "collections",
+    "dense",
+    "encoder",
+    "chunks"
+  ],
+  "additionalProperties": false
+}

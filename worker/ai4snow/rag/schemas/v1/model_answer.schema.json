@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/model_answer.schema.json",
+  "title": "教练模型返回的 JSON 对象",
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "hit.schema.json#/$defs/id"
+      },
+      "uniqueItems": true,
+      "maxItems": 10
+    }
+  },
+  "required": [
+    "answer",
+    "ids"
+  ],
+  "additionalProperties": false
+}
