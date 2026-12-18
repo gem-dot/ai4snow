@@ -26,3 +26,7 @@ The local agent runs independently of the earlier React, Express, Prisma and Red
 The local release check passed 117 agent tests with the private teaching index and 93 tests across nine research suites with two local test motions. The original 517-frame replay is documented in the public demo repository. Read the local-run guide for required external assets.
 
 Keep this branch private. Do not upload keys, raw videos, databases, trace exports, manuals, third-party weights or session records. No redistribution license is granted.
+
+## Video production utilities
+
+[Editing tools](worker/AI4Snow_Film/source/README.md) and [a second camera sequence](worker/AI4Snow_Film/IMG_1788/source/README.md) are stored separately from the application. These are promotional compositions. The public demo repository uses pipeline output and browser recordings. Source footage, pose exports and rendered promotional cuts stay local.
