@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/health.schema.json",
+  "title": "GET /health 成功响应",
+  "type": "object",
+  "properties": {
+    "counts": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "zh",
+          "en",
+          "ja"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "collections": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "CASI_manual",
+          "JSBA_manual",
+          "JSBA_badge"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "dense": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "counts",
+    "collections",
+    "dense"
+  ],
+  "additionalProperties": false
+}

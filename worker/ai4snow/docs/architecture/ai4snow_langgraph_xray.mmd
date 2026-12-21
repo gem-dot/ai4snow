@@ -1,0 +1,39 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	route(route)
+	handoff_evidence(handoff_evidence)
+	comparison_context(comparison_context)
+	submit_video(submit_video)
+	specialist(specialist)
+	tools(tools)
+	coach(coach)
+	validate(validate)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> route;
+	coach --> validate;
+	handoff_evidence -.-> coach;
+	handoff_evidence -.-> validate;
+	route -.-> coach;
+	route -.-> comparison_context;
+	route -.-> handoff_evidence;
+	route -.-> specialist;
+	route -.-> submit_video;
+	route -.-> validate;
+	specialist -.-> coach;
+	specialist -.-> tools;
+	specialist -.-> validate;
+	submit_video -.-> coach;
+	submit_video -.-> specialist;
+	submit_video -.-> validate;
+	tools -.-> specialist;
+	tools -.-> validate;
+	comparison_context --> __end__;
+	validate --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

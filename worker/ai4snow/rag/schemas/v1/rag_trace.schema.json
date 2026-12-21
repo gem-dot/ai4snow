@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/rag_trace.schema.json",
+  "title": "教练问答中包含检索信息的单条追踪事件",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "coach_model_response"
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retrieval": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)(?:\\+(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)))?)$"
+            },
+            {
+              "enum": [
+                "conflict",
+                "out_of_scope",
+                "unavailable"
+              ]
+            }
+          ]
+        },
+        "retrieved_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "hit.schema.json#/$defs/id"
+          },
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "hit.schema.json#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 10,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "event",
+        "tokens",
+        "retrieval",
+        "retrieved_ids",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event": {
+          "const": "rag_no_evidence"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)(?:\\+(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)))?)$"
+                },
+                {
+                  "enum": [
+                    "conflict",
+                    "out_of_scope",
+                    "unavailable"
+                  ]
+                }
+              ]
+            },
+            {
+              "const": null
+            }
+          ]
+        }
+      },
+      "required": [
+        "event",
+        "mode"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

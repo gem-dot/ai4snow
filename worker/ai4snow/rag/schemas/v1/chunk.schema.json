@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/chunk.schema.json",
+  "title": "索引中的片段",
+  "$ref": "hit.schema.json#/$defs/row",
+  "type": "object",
+  "required": [
+    "vector"
+  ],
+  "properties": {
+    "vector": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "badge"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "vector": {
+        "maxItems": 0
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

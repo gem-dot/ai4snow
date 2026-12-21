@@ -1,0 +1,42 @@
+flowchart TB
+  browser["浏览器聊天 / 视频上传"] --> api["FastAPI /api/agent/chat 和 analyze"]
+  api -->|invoke：会话 thread_id| start
+  api -->|submit| worker["CVJobs / 受管 CV Pipeline"]
+  worker -->|状态与产物| db[("SQLite 任务库 / 本地分析文件")]
+  db -->|已完成的 analysis_request| bg["FastAPI 后台 handoff 线程"]
+  bg -->|invoke：handoff-request_id| start
+  cp[("SQLite LangGraph Checkpoint")] <--> |"状态保存 / 恢复"| start
+  subgraph lg["LangGraph：真实节点和边"]
+    start(["__start__"]) --> route["route"]
+    route -.-> handoff["handoff_evidence"]
+    route -.-> compare["comparison_context"]
+    route -.-> submit["submit_video"]
+    route -.-> specialist["specialist"]
+    route -.-> coach["coach"]
+    route -.-> validate["validate"]
+    handoff -.-> coach
+    handoff -.-> validate
+    submit -.-> specialist
+    submit -.-> coach
+    submit -.-> validate
+    specialist -.-> tools["tools"]
+    specialist -.-> coach
+    specialist -.-> validate
+    tools -.-> specialist
+    tools -.-> validate
+    coach --> validate
+    validate --> end(["__end__"])
+    compare --> end
+  end
+  handoff -.-> harness["Harness：授权 / 工具预算 / 证据校验"]
+  tools -.-> harness
+  coach -.-> harness
+  validate -.-> harness
+  compare -.-> harness
+  harness -.-> db
+  submit -.-> worker
+  specialist -.-> model["DeepSeek Responses API"]
+  coach -.-> model
+  end --> api
+  end --> bg
+  bg -->|保存交接结果| db

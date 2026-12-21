@@ -1,0 +1,14 @@
+{
+  "event": "coach_model_response",
+  "tokens": 80,
+  "retrieval": "bm25",
+  "retrieved_ids": [
+    "jsba-manual-zh-24"
+  ],
+  "sources": [
+    {
+      "id": "jsba-manual-zh-24",
+      "label": "JSBA《技术滑行手册》中文节选 · 倾倒与反弓 · 书页 24，PDF 第 11 页"
+    }
+  ]
+}

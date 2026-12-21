@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/hit.schema.json",
+  "title": "检索命中片段",
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": [
+        "id",
+        "system",
+        "lang",
+        "edition",
+        "source",
+        "section",
+        "title",
+        "text",
+        "pdf_page",
+        "printed",
+        "grade",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(casi-(zh|en)-[0-9]{4}-[1-9][0-9]*-[0-9]+|jsba-manual-zh-[1-9][0-9]*|jsba-badge-[1-5]-[0-9]+)$"
+        },
+        "system": {
+          "enum": [
+            "CASI",
+            "JSBA"
+          ]
+        },
+        "lang": {
+          "enum": [
+            "zh",
+            "en",
+            "ja"
+          ]
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pdf_page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "printed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "grade": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "kind": {
+          "enum": [
+            "manual",
+            "badge"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "pattern": "^casi-zh-"
+            },
+            "system": {
+              "const": "CASI"
+            },
+            "lang": {
+              "const": "zh"
+            },
+            "kind": {
+              "const": "manual"
+            },
+            "grade": {
+              "const": null
+            },
+            "pdf_page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "pattern": "^casi-en-"
+            },
+            "system": {
+              "const": "CASI"
+            },
+            "lang": {
+              "const": "en"
+            },
+            "kind": {
+              "const": "manual"
+            },
+            "grade": {
+              "const": null
+            },
+            "pdf_page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "pattern": "^jsba-manual-zh-"
+            },
+            "system": {
+              "const": "JSBA"
+            },
+            "lang": {
+              "const": "zh"
+            },
+            "kind": {
+              "const": "manual"
+            },
+            "grade": {
+              "const": null
+            },
+            "pdf_page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "printed": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "pattern": "^jsba-badge-"
+            },
+            "system": {
+              "const": "JSBA"
+            },
+            "lang": {
+              "const": "ja"
+            },
+            "kind": {
+              "const": "badge"
+            },
+            "grade": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "pdf_page": {
+              "const": null
+            },
+            "printed": {
+              "const": null
+            },
+            "source": {
+              "const": "https://www.jsba.or.jp/education/badgetest/"
+            }
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(casi-(zh|en)-[0-9]{4}-[1-9][0-9]*-[0-9]+|jsba-manual-zh-[1-9][0-9]*|jsba-badge-[1-5]-[0-9]+)$"
+    }
+  },
+  "$ref": "#/$defs/row",
+  "unevaluatedProperties": false
+}

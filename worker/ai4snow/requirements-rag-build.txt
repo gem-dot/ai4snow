@@ -1,0 +1,3 @@
+# Build-time only, in a separate environment from CV and Agent.
+PyMuPDF>=1.25,<2
+beautifulsoup4>=4.12,<5

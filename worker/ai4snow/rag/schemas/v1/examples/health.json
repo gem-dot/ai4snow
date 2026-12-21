@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "zh": 555,
+    "en": 677,
+    "ja": 12
+  },
+  "collections": {
+    "CASI_manual": 1177,
+    "JSBA_badge": 12,
+    "JSBA_manual": 55
+  },
+  "dense": true
+}

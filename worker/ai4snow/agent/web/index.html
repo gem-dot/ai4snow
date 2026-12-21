@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AI4Snow</title>
+    <link rel="stylesheet" href="static/chat.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="侧边栏">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path d="M3 18 9 7l3 5 2-3 7 9H3Z" />
+              <path d="M7 16h10" /></svg></span
+          >AI4Snow<button
+            class="icon menu"
+            id="closeSidebar"
+            type="button"
+            aria-label="关闭侧边栏"
+            style="margin-left: auto"
+          >
+            ✕
+          </button>
+        </div>
+        <button class="new-chat" id="newChat" type="button">
+          <span aria-hidden="true">＋</span> 新对话
+        </button>
+        <div>
+          <div class="side-heading">历史会话</div>
+          <div class="history" id="history"><span class="side-note">暂无会话</span></div>
+        </div>
+        <p class="side-note">视频在本机处理。分析结果用于辅助回看。</p>
+      </aside>
+      <main class="main" id="main">
+        <header class="topbar">
+          <button class="icon menu" id="menu" type="button" aria-label="切换侧边栏">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button
+          ><span class="title">AI4Snow</span><span class="connection" id="health">正在连接…</span>
+        </header>
+        <div class="scroll" id="scroll">
+          <div class="content">
+            <div class="empty" id="empty">
+              <div class="empty-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 18 9 7l3 5 2-3 7 9H3Z" /></svg>
+              </div>
+              <h1>今天想分析哪段滑行？</h1>
+              <p>上传一段滑雪视频，或者直接和 AI4Snow 聊聊你的滑行。</p>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+        </div>
+        <button class="jump" id="jump" type="button" aria-label="回到最新消息" hidden>↓</button>
+        <div class="bottom">
+          <div class="compose-wrap">
+            <form class="composer" id="form">
+              <div class="attachment" id="attachment" hidden>
+                <span class="file-icon" aria-hidden="true">▣</span>
+                <div class="attachment-info">
+                  <div class="attachment-name" id="attachmentName"></div>
+                  <div class="attachment-size" id="attachmentSize"></div>
+                </div>
+                <button class="icon remove" id="remove" type="button" aria-label="移除附件">✕</button>
+              </div>
+              <textarea
+                id="message"
+                rows="1"
+                maxlength="3000"
+                placeholder="给 AI4Snow 发消息"
+                aria-label="输入消息"
+              ></textarea>
+              <div class="composer-actions">
+                <div class="left-actions">
+                  <button class="icon add" id="add" type="button" aria-label="添加视频附件">
+                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button
+                  ><input
+                    id="file"
+                    type="file"
+                    accept=".mp4,.mov,video/mp4,video/quicktime"
+                    hidden
+                  /><span class="connection" id="uploadStatus" role="status"></span>
+                </div>
+                <button class="send" id="send" type="submit" aria-label="发送消息">
+                  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+                </button>
+              </div>
+              <div class="error" id="error" role="alert"></div>
+            </form>
+            <p class="hint">AI4Snow 基于视觉数据提供辅助分析，请结合实际视频核查。</p>
+          </div>
+        </div>
+        <div class="drop" id="drop">松开以上传滑雪视频</div>
+      </main>
+    </div>
+    <script src="static/chat.js"></script>
+  </body>
+</html>

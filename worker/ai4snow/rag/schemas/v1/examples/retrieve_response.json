@@ -1,0 +1,20 @@
+{
+  "hits": [
+    {
+      "id": "jsba-manual-zh-24",
+      "system": "JSBA",
+      "lang": "zh",
+      "edition": "中文节选",
+      "source": "JSBA技术滑行手册.pdf",
+      "section": "转弯的控制",
+      "title": "倾倒与反弓",
+      "text": "示例占位文本，实际检索返回本页文字。",
+      "pdf_page": 11,
+      "printed": 24,
+      "grade": null,
+      "kind": "manual"
+    }
+  ],
+  "mode": "bm25",
+  "missing": []
+}

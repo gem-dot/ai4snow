@@ -1,0 +1,10 @@
+/model/*
+!/model/bytetrack_ski.yaml
+/middle_test/*
+!/middle_test/verify_exports.py
+/docs/reports/
+/docs/product-review/
+/docs/architecture/*.png
+/docs/architecture/*.svg
+/docs/architecture/CASI_JSBA_RAG.md
+/docs/architecture/RAG_V1_PATHS.md

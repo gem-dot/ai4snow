@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai4snow.invalid/rag/v1/retrieve_response.schema.json",
+  "title": "POST /retrieve 成功响应",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "hits": {
+          "type": "array",
+          "items": {
+            "$ref": "hit.schema.json"
+          },
+          "maxItems": 10
+        },
+        "mode": {
+          "type": "string",
+          "pattern": "^(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)(?:\\+(?:badge|(?:bm25|hybrid|bm25_fallback|page|no_match)))?)$"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CASI",
+              "JSBA"
+            ]
+          },
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "hits",
+        "mode",
+        "missing"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "hits": {
+          "const": []
+        },
+        "mode": {
+          "enum": [
+            "out_of_scope",
+            "conflict"
+          ]
+        }
+      },
+      "required": [
+        "hits",
+        "mode"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
